@@ -2,8 +2,8 @@
 /* 判断"开始说话 / 说完了"。只看人声频段(约 200~3800 Hz)，
    门限取在噪音底与人声峰值之间，所以风扇、空调、街道声等背景噪音下也能自动停止。 */
 class VAD {
-  constructor(rate, { hang = 1, limit = 6, wait = 8 } = {}) {
-    Object.assign(this, { rate, hang, limit, wait });
+  constructor(rate, { hang = 1, limit = 6, wait = 8, min = 0 } = {}) {
+    Object.assign(this, { rate, hang, limit, wait, min });
     this.size = Math.round(rate * .02); this.n = 0; this.sum = 0; this.levels = []; this.raw = [];
     this.f = [biquad("highpass", 200, rate), biquad("highpass", 200, rate), biquad("lowpass", 3800, rate)];
     this.start = null; this.end = null; this.level = 0;
@@ -17,7 +17,9 @@ class VAD {
     }
     const t = this.raw.length * .02;
     if (this.start == null) return t > this.wait ? "silent" : null;
-    return t - this.end > this.hang || t - this.start > this.limit ? "done" : null;
+    // 比这句话应有的长度短太多，多半是噪音起伏或刚开口，多等一会儿
+    const hang = this.end - this.start < this.min ? this.hang * 2.5 : this.hang;
+    return t - this.end > hang || t - this.start > this.limit ? "done" : null;
   }
   frame(e) {
     this.raw.push(e);

@@ -38,12 +38,13 @@ function drawWords(scored) {
   cur.words.forEach((w, i) => {
     const r = scored && scored[i];
     const b = el("button", "w" + (w.stress ? " stress" : "") + (w.weak ? " weak" : "") + (r ? " " + grade(r.s) : ""));
-    b.title = "点击只听这个词";
+    b.title = "点击只听这个词" + (r ? `\n本次 ${r.s} 分，单念 /${w.cit}/` : "");
     b.append(el("span", "t", w.t));
-    const ipa = el("span", "ipa");
-    if (r) r.phones.forEach(p => ipa.append(el("span", "ph " + grade(p.s), p.p)));
-    else ipa.append(...ipaNodes(w.ipa));
-    b.append(ipa, el("span", "cit", r ? `${r.s} 分` : `单念 /${w.cit}/`));
+    // 正确音标始终保留，评分后的逐音结果放在它下面，方便对照着再读
+    const ipa = el("span", "ipa"), sub = el("span", r ? "got" : "cit", r ? null : `单念 /${w.cit}/`);
+    ipa.append(...ipaNodes(w.ipa));
+    if (r) r.phones.forEach(p => sub.append(el("span", "ph " + grade(p.s), p.p)));
+    b.append(ipa, sub);
     b.onclick = () => playWord(i);
     box.append(b);
   });
@@ -92,9 +93,11 @@ function progress() {
 const status = t => { $("status").textContent = t; };
 
 /* ---------- 播放 ---------- */
+// iPhone:播放时走扬声器且不受静音键影响，录音时再切换
+const session = type => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch {} };
 function stopAudio() { audio.pause(); cancelAnimationFrame(raf); stopAt = null; document.querySelectorAll(".w.now").forEach(e => e.classList.remove("now")); }
 function play({ rate = 1, from = 0, to = null, url = src(), mark = true } = {}) {
-  cancelRec(); stopAudio();
+  cancelRec(); stopAudio(); session("playback");
   const full = new URL(url, location).href;
   if (audio.src !== full) audio.src = full;
   audio.playbackRate = rate; audio.preservesPitch = true; stopAt = to;
@@ -120,21 +123,29 @@ const WORKLET = URL.createObjectURL(new Blob([`registerProcessor("tap",class ext
 
 async function startRec() {
   stopAudio(); cancelRec();
-  const r = rec = { chunks: [], live: true, limit: 2 + 1.8 * (cur.marks[store.voice]?.at(-1)[1] ?? 3) };
+  const m = cur.marks[store.voice], len = m ? m.at(-1)[1] - m[0][0] : 0; // 示范时长
+  const r = rec = { chunks: [], live: true, limit: 2 + 1.8 * (m?.at(-1)[1] ?? 3), min: .5 * len };
   $("rec").classList.add("on"); $("recText").textContent = "准备中…";
+  if (!navigator.mediaDevices) { cancelRec(); return status("这个地址不能录音，请用 https:// 开头的手机地址打开"); }
+  session("play-and-record");
   try {
     r.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
     if (!r.live) return release(r);
-    r.ctx = new AudioContext(); await r.ctx.resume(); await r.ctx.audioWorklet.addModule(WORKLET);
+    r.ctx = new AudioContext();
+    await Promise.race([r.ctx.resume(), new Promise(ok => setTimeout(ok, 1500))]);
+    if (!r.live) return release(r);
+    if (r.ctx.state !== "running") { cancelRec(); return status("点一下“开始录音”继续"); } // 手机要求先触摸
+    await r.ctx.audioWorklet.addModule(WORKLET);
     if (!r.live) return release(r);
   } catch (e) {
+    if (rec !== r) return release(r); // 已经翻页或重新录音
     cancelRec();
-    status(e.name === "NotAllowedError" ? "麦克风被拒绝。请在浏览器地址栏左侧允许麦克风，并在“系统设置 → 隐私与安全性 → 麦克风”中允许浏览器。" : e.name === "NotFoundError" ? "没有找到麦克风。" : "无法录音:" + e.message);
+    status(e.name === "NotAllowedError" ? "麦克风被拒绝。请在浏览器的网站设置里允许麦克风；仍不行就到系统设置的“隐私与安全性 → 麦克风”中允许浏览器。" : e.name === "NotFoundError" ? "没有找到麦克风。" : "无法录音:" + e.message);
     return;
   }
   const node = new AudioWorkletNode(r.ctx, "tap"); r.ctx.createMediaStreamSource(r.stream).connect(node);
   $("recText").textContent = "正在听…"; status("请读出这句话，读完会自动停止并评分");
-  r.vad = new VAD(r.ctx.sampleRate, { hang: 1, limit: r.limit });
+  r.vad = new VAD(r.ctx.sampleRate, { hang: 1, limit: r.limit, min: r.min });
   const g = $("level").getContext("2d");
   node.port.onmessage = ({ data }) => {
     if (!r.live) return;
@@ -170,7 +181,7 @@ async function finishRec() {
   catch { res = { ok: false, error: "连不上评分服务，请重新打开 start.command。" }; }
   if (my !== token) return;
   if (!res.ok) { $("result").hidden = true; drawWords(); return status(res.error); }
-  status(""); showResult(res);
+  status(small.matches ? `${res.total} 分，向下滑看建议` : ""); showResult(res);
 }
 function wav(f) {
   const b = new DataView(new ArrayBuffer(44 + f.length * 2)), str = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
@@ -257,10 +268,26 @@ $("prev").onclick = () => show(cur.id - 1); $("next").onclick = () => show(cur.i
 $("voice").onchange = e => { store.voice = e.target.value; save(); play().catch(() => {}); };
 $("auto").onchange = e => { store.auto = e.target.checked; save(); if (store.auto) { token++; follow(); } };
 addEventListener("keydown", e => {
-  if ($("list").open || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.tagName === "SELECT" || e.target === $("pos")) return;
+  if ($("list").open || $("phoneBox").open || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.tagName === "SELECT" || e.target === $("pos")) return;
   const act = { " ": () => $("play").click(), s: () => $("slow").click(), r: toggleRec, p: () => $("mine").click(), g: () => $("pos").focus(), ArrowLeft: () => $("prev").click(), ArrowRight: () => $("next").click() }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (act) { e.preventDefault(); act(); }
 });
+/* ---------- 手机 ---------- */
+// 窄屏时把翻页按钮并入底部操作区，单手就能按到
+const small = matchMedia("(max-width:640px)"), touch = matchMedia("(pointer:coarse)"); // touch 包括 iPad
+const place = () => { if (small.matches) $("rec").before($("prev")), $("rec").after($("next")); else document.querySelector("footer").prepend($("prev")), document.querySelector("footer").append($("next")); };
+small.onchange = place; place();
+let wake = null;
+const keepAwake = async () => { if (touch.matches && !document.hidden && (!wake || wake.released)) try { wake = await navigator.wakeLock?.request("screen"); } catch {} }; // 练习时不自动锁屏
+addEventListener("click", keepAwake);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) keepAwake(); else if (touch.matches) { cancelRec(); stopAudio(); } });
+if (["localhost", "127.0.0.1"].includes(location.hostname)) fetch("/api/phone").then(r => r.ok ? r.json() : {}).then(p => {
+  if (!p.url) return;
+  $("phone").hidden = false; $("phoneUrl").textContent = p.url;
+  $("qr").replaceChildren(new DOMParser().parseFromString(p.svg, "image/svg+xml").documentElement);
+  $("phone").onclick = () => { cancelRec(); stopAudio(); $("phoneBox").showModal(); }; $("phoneClose").onclick = () => $("phoneBox").close();
+}).catch(() => {});
+
 new ResizeObserver(() => cur && drawArcs()).observe($("sentence"));
 
 fetch("data.json").then(r => r.json()).then(d => { items = d; $("voice").value = store.voice; $("auto").checked = !!store.auto; show(store.at, false); });

@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#10131d" media="(prefers-color-scheme:dark)">
 <title>开口 1000 句</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232747d8'/><path d='M6 14q10 14 20 0' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="style.css">
@@ -12,6 +14,7 @@
   <button id="openList" class="quiet" aria-haspopup="dialog">目录</button>
   <div class="where"><span id="group"></span><form id="goto" title="输入编号后回车，跳到那一句（快捷键 G）"><input id="pos" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="跳到第几句"> / <span id="count"></span></form></div>
   <div class="opts">
+    <button id="phone" class="quiet" hidden>用手机练</button>
     <label class="switch" title="示范播完自动录音，读完自动停止并评分"><input type="checkbox" id="auto"><span>自动跟读</span></label>
     <select id="voice" aria-label="示范声音"><option value="f">女声</option><option value="m">男声</option></select>
   </div>
@@ -24,6 +27,7 @@
     <p id="zh"></p>
   </section>
 
+  <div id="dock">
   <div class="controls">
     <button id="play" class="btn">听示范</button>
     <button id="slow" class="btn">慢速</button>
@@ -32,6 +36,7 @@
   </div>
   <canvas id="level" height="4" aria-hidden="true"></canvas>
   <p id="status" role="status"></p>
+  </div>
 
   <section id="result" hidden>
     <div class="total"><b id="total"></b><span id="verdict"></span></div>
@@ -56,6 +61,14 @@
     <select id="filter" aria-label="筛选"><option value="all">全部</option><option value="todo">没练过</option><option value="low">80 分以下</option></select>
     <button id="closeList" class="quiet">关闭</button></div>
   <div id="listBody"></div>
+</dialog>
+<dialog id="phoneBox" aria-labelledby="phoneTitle">
+  <h2 id="phoneTitle">用手机练</h2>
+  <div id="qr"></div>
+  <p id="phoneUrl"></p>
+  <ol><li>手机和电脑连同一个 Wi-Fi，用相机扫码</li><li>提示“连接不是私密连接”时，点“显示详细信息”或“高级”，再选继续访问</li><li>练习时允许使用麦克风</li></ol>
+  <p class="note">这个提示是因为证书由你的电脑自己生成。手机和电脑的成绩各存各的。</p>
+  <button id="phoneClose" class="btn">关闭</button>
 </dialog>
 <script src="vad.js"></script>
 <script src="app.js"></script>

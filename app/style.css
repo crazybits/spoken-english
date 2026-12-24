@@ -32,6 +32,7 @@ main{flex:1;width:min(980px,100%);margin:0 auto;padding:clamp(20px,5vh,56px) 24p
 .w .ipa{font-size:clamp(17px,2vw,21px);line-height:1.4;color:var(--mut);font-family:"Lucida Grande","Helvetica Neue","Segoe UI",sans-serif}
 .w.stress .ipa{color:var(--ink)}
 .w .cit{font-size:13px;color:var(--mut);visibility:hidden;min-height:20px;font-family:"Lucida Grande","Helvetica Neue",sans-serif}
+.w .got{font-size:15px;line-height:20px;min-height:20px;font-family:"Lucida Grande","Helvetica Neue","Segoe UI",sans-serif}
 .w:hover .cit,.w:focus-visible .cit{visibility:visible}
 .w.now .t{color:var(--acc);opacity:1}
 .w .drop{opacity:.45}
@@ -76,6 +77,33 @@ dialog::backdrop{background:#0007}
 .row{display:grid;grid-template-columns:34px 1fr auto;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px}
 .row:hover{background:var(--bg)}.row[aria-current=true]{background:var(--bg);font-weight:600}
 .row .n{color:var(--mut)}.row .n,.row .s{font-variant-numeric:tabular-nums}
+#dock{width:100%;display:flex;flex-direction:column;align-items:center}
+#phoneBox{margin:auto;height:max-content;max-height:90dvh;width:min(420px,92vw);border-radius:14px;padding:22px 24px}
+#qr svg{display:block;width:210px;height:210px;margin:0 auto;border-radius:8px}
+#phoneUrl{text-align:center;user-select:all;margin:8px 0}#phoneBox ol{padding-left:20px;margin:8px 0}#phoneBox .note{color:var(--mut)}
 @media (max-width:640px){header,footer{padding:10px 14px}main{padding-left:16px;padding-right:16px}.keys{display:none}
 #result{grid-template-columns:1fr;padding:16px}#tips li{grid-template-columns:130px 1fr}#tips .c{grid-column:1/-1}
 header{flex-wrap:wrap}.opts{gap:10px}}
+@media (max-width:640px){
+body{-webkit-text-size-adjust:100%}button,label{touch-action:manipulation}
+header{padding-top:calc(6px + env(safe-area-inset-top));gap:4px 10px}
+.where{order:3;width:100%;justify-content:center;align-items:center}#pos{min-height:36px}
+.quiet,.switch{min-height:44px}select{font-size:16px;min-height:40px}
+.w .t{padding-bottom:14px}#sentence{gap:14px 12px}#zh{font-size:17px}
+/* 操作按钮固定在拇指够得着的底部 */
+main{padding-top:16px;padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+footer{display:none}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);padding:6px 14px calc(10px + env(safe-area-inset-bottom));flex-direction:column-reverse}
+.controls{margin:0;width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+.controls .btn{grid-column:span 4;padding:8px 4px;min-height:46px}
+.controls #prev,.controls #next{grid-column:span 3;order:-1}.controls #rec{grid-column:span 6;order:-1;min-width:0;min-height:56px;font-size:18px}
+#level{margin:0 0 6px}#status{margin:0 0 2px;min-height:24px;font-size:15px;line-height:1.5}
+#result{margin-top:16px}.total b{font-size:44px}
+.listhead{padding-top:calc(10px + env(safe-area-inset-top));gap:8px}.row{padding:11px 8px}
+}
+/* iPad 等触屏:按钮大一些，不显示键盘提示 */
+@media (pointer:coarse) and (min-width:641px){
+button,label{touch-action:manipulation}.keys{display:none}.btn{min-height:50px;padding:10px 24px}.quiet,.switch{min-height:44px}select,#pos{min-height:44px}.row{padding:11px 8px}
+header{padding-top:calc(12px + env(safe-area-inset-top))}.where{align-items:center}
+footer{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
