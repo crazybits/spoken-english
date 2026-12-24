@@ -132,6 +132,39 @@ def viterbi(P, seq):
     return total, [f[::-1] for f in frames]
 
 
+def locate(P, words):
+    """在整段录音里找出与目标句子最贴合的一段，返回 (起始帧， 结束帧)。
+    与 viterbi 相同，但首尾允许有任意无关内容(旁人说话、电视声):无关帧按该帧最可能的音计 0 分，目标帧按差距扣分。"""
+    seq = [u for w in words for u in variants(w)[0]]
+    S = 2 * len(seq) - 1  # 音素与其间的空白交替，首尾都是音素
+    em = np.empty((len(P), S))
+    em[:, 1::2] = P[:, [BLANK]]
+    for j, (_, acc) in enumerate(seq):
+        em[:, 2 * j] = P[:, acc].sum(1)
+    em = np.log(em + 1e-6) - np.log(P.max(1, keepdims=True) + 1e-6)
+    skip = np.zeros(S, bool)
+    for j in range(1, len(seq)):
+        skip[2 * j] = not set(seq[j][1]) & set(seq[j - 1][1])
+    d, st = np.full(S, -np.inf), np.zeros(S, int)
+    best, span, cols = -np.inf, (0, len(P) - 1), np.arange(S)
+    for t in range(len(P)):
+        c = np.stack((d, np.concatenate(([0.0], d[:-1])), np.where(skip, np.concatenate(([-np.inf] * 2, d))[:S], -np.inf)))
+        b = np.stack((st, np.concatenate(([t], st[:-1])), np.concatenate(([0, 0], st))[:S]))
+        k = c.argmax(0)
+        d, st = c[k, cols] + em[t], b[k, cols]
+        if d[-1] > best:
+            best, span = d[-1], (int(st[-1]), t)
+    return span
+
+
+def focus(x, P, words, pad=0.3):
+    """只留读目标句子的那一段(前后各留 pad 秒)。多余部分很短时原样返回。"""
+    a, b = locate(P, words)
+    a, b = (a - PAD) * HOP - int(pad * SR), (b + 1 - PAD) * HOP + int(pad * SR)
+    a, b = max(0, a), min(len(x), b)
+    return x[a:b] if len(x) - (b - a) > 0.2 * SR and b - a > 0.3 * SR else x
+
+
 def align(P, words):
     vs = [variants(w) for w in words]
     pick = [0] * len(words)
@@ -197,12 +230,16 @@ def judge(P, item):
 def score(pcm, item, ref_dur=None):
     if len(pcm) < SR * 0.3 or np.sqrt((pcm ** 2).mean()) < 1e-4 or np.abs(pcm).max() < 0.005:
         return dict(ok=False, error="没有听到声音，请检查麦克风后重录。")
-    P = posteriors(trim(pcm))
+    x = trim(pcm)
+    P = posteriors(x)
     speech = 1 - P[:, SPECIAL].sum(1)
     if speech.max() < 0.3:
         return dict(ok=False, error="没有识别到说话声，请靠近麦克风再读一遍。")
+    # 背景里的人声不参与评分
+    y = focus(x, P, item["words"])
+    if len(y) < len(x):
+        x, P = y, posteriors(y)
     # 同一段录音取三个微小偏移(几毫秒)分别评分,逐词取中位数,消除帧边界造成的抖动
-    x = trim(pcm)
     runs = [judge(P, item)] + [judge(posteriors(x[k:]), item) for k in (107, 213)]
     words = [sorted(c, key=lambda w: w["s"])[1] for c in zip(*(r[0] for r in runs))]
     spans = runs[0][1]

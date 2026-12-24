@@ -120,7 +120,7 @@ const WORKLET = URL.createObjectURL(new Blob([`registerProcessor("tap",class ext
 
 async function startRec() {
   stopAudio(); cancelRec();
-  const r = rec = { chunks: [], live: true, spoke: false, quiet: 0, t: 0, floor: null, limit: 3 + 2.5 * (cur.marks[store.voice]?.at(-1)[1] ?? 3) };
+  const r = rec = { chunks: [], live: true, limit: 2 + 1.8 * (cur.marks[store.voice]?.at(-1)[1] ?? 3) };
   $("rec").classList.add("on"); $("recText").textContent = "准备中…";
   try {
     r.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
@@ -134,21 +134,14 @@ async function startRec() {
   }
   const node = new AudioWorkletNode(r.ctx, "tap"); r.ctx.createMediaStreamSource(r.stream).connect(node);
   $("recText").textContent = "正在听…"; status("请读出这句话，读完会自动停止并评分");
-  const g = $("level").getContext("2d"), hist = [];
+  r.vad = new VAD(r.ctx.sampleRate, { hang: 1, limit: r.limit });
+  const g = $("level").getContext("2d");
   node.port.onmessage = ({ data }) => {
     if (!r.live) return;
-    r.chunks.push(data); const dt = data.length / r.ctx.sampleRate; r.t += dt;
-    let s = 0; for (const v of data) s += v * v; hist.push(Math.sqrt(s / data.length)); if (hist.length > 12) hist.shift();
-    const lv = hist.reduce((a, b) => a + b) / hist.length;
-    if (r.t > .1) r.floor = Math.min(r.floor ?? lv, lv);
-    r.peak = Math.max(r.peak || 0, lv);
-    // 是否在说话:要高于环境底噪,也不能比本次最响处低太多(风扇声、余音不算)
-    const on = lv > Math.max(.005, (r.floor ?? 0) * 3, r.peak * .12);
-    if (on) { r.quiet = 0; r.voiced = (r.voiced || 0) + dt; if (r.voiced > .15) r.spoke = true; } else r.quiet += dt;
+    r.chunks.push(data);
+    const state = r.vad.push(data), lv = r.vad.level;
     const c = $("level"); g.clearRect(0, 0, c.width, c.height); g.fillStyle = getComputedStyle(document.body).getPropertyValue("--acc"); const wd = Math.min(1, lv * 7) * c.width; g.fillRect((c.width - wd) / 2, 0, wd, c.height);
-    if (r.spoke) r.since = (r.since || 0) + dt;
-    // 静下来 1 秒即停;环境太吵判断不出时,按句长兜底停止
-    if ((r.spoke && r.quiet > 1) || r.since > r.limit || (!r.spoke && r.t > 8)) finishRec();
+    if (state) finishRec();
   };
 }
 function release(r) { r.live = false; r.stream?.getTracks().forEach(t => t.stop()); if (r.ctx && r.ctx.state !== "closed") r.ctx.close(); }
@@ -161,11 +154,13 @@ async function finishRec() {
   const r = rec; if (!r) return;
   if (!r.ctx || !r.chunks.length) return cancelRec();
   const rate = r.ctx.sampleRate; cancelRec();
+  if (r.vad.start == null) return status("没有听到说话声，请靠近麦克风再读一遍");
   const n = r.chunks.reduce((a, c) => a + c.length, 0), my = ++token, item = cur;
   const off = new OfflineAudioContext(1, Math.ceil(n / rate * 16000), 16000), buf = off.createBuffer(1, n, rate);
   let p = 0; for (const c of r.chunks) { buf.copyToChannel(c, 0, p); p += c.length; }
   const s = off.createBufferSource(); s.buffer = buf; s.connect(off.destination); s.start();
-  const pcm = (await off.startRendering()).getChannelData(0);
+  // 只留人声部分，前后的背景噪音不参与评分
+  const [from, to] = r.vad.range(), pcm = (await off.startRendering()).getChannelData(0).slice(Math.round(from * 16000), Math.round(to * 16000));
   if (my !== token) return;
   if (mineURL) URL.revokeObjectURL(mineURL);
   mineURL = URL.createObjectURL(wav(pcm)); $("mine").disabled = false;
