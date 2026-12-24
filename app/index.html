@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开口 1000 句</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232747d8'/><path d='M6 14q10 14 20 0' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="openList" class="quiet" aria-haspopup="dialog">目录</button>
+  <div class="where"><span id="group"></span><form id="goto" title="输入编号后回车，跳到那一句（快捷键 G）"><input id="pos" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="跳到第几句"> / <span id="count"></span></form></div>
+  <div class="opts">
+    <label class="switch" title="示范播完自动录音，读完自动停止并评分"><input type="checkbox" id="auto"><span>自动跟读</span></label>
+    <select id="voice" aria-label="示范声音"><option value="f">女声</option><option value="m">男声</option></select>
+  </div>
+</header>
+<div id="bar" role="progressbar" aria-label="已练习"><i></i></div>
+
+<main>
+  <section id="stage">
+    <div id="sentence" lang="en"></div>
+    <p id="zh"></p>
+  </section>
+
+  <div class="controls">
+    <button id="play" class="btn">听示范</button>
+    <button id="slow" class="btn">慢速</button>
+    <button id="rec" class="btn primary"><span class="dot"></span><span id="recText">开始录音</span></button>
+    <button id="mine" class="btn" disabled>听自己</button>
+  </div>
+  <canvas id="level" height="4" aria-hidden="true"></canvas>
+  <p id="status" role="status"></p>
+
+  <section id="result" hidden>
+    <div class="total"><b id="total"></b><span id="verdict"></span></div>
+    <dl id="subs"></dl>
+    <ul id="advice"></ul>
+  </section>
+
+  <section id="notes"><h2>读法要点</h2><ul id="tips"></ul>
+    <p class="legend"><span class="k join">连读</span><span class="k fuse">融合 / 缩读</span><span class="k stop">不送气 / 省略</span><span class="lg-stress">重读词</span><span class="lg-weak">弱读词</span></p>
+  </section>
+</main>
+
+<footer>
+  <button id="prev" class="btn">上一句</button>
+  <span class="keys">空格 听 · S 慢速 · R 录音 · P 听自己 · ← → 翻页 · G 跳转</span>
+  <button id="next" class="btn">下一句</button>
+</footer>
+
+<dialog id="list" aria-label="目录">
+  <div class="listhead"><h2>目录</h2>
+    <select id="jump" aria-label="跳到场景"></select>
+    <select id="filter" aria-label="筛选"><option value="all">全部</option><option value="todo">没练过</option><option value="low">80 分以下</option></select>
+    <button id="closeList" class="quiet">关闭</button></div>
+  <div id="listBody"></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

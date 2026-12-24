@@ -1,0 +1,1066 @@
+# 语料源文件。每行:英文 | 中文 | 连读音标(与单词一一对应) | 可选:合成示范音时用的口语拼写
+# 音标约定(美式):
+#   ˈ   本句重读的词        (t)  常被省略、不必发出的音
+#   t'  不送气、只做口型(失去爆破)   ɾ  闪音(美式 t/d 浊化)
+# 音标可以不写,会按词典和连读规则自动生成;此时英文里可用 *word 指定重读、-word 指定弱读
+# 修改后依次运行:.venv/bin/python tools/build.py 和 .venv/bin/python tools/calibrate.py
+
+## 问候寒暄
+How are you? | 你好吗？ | haʊ ˈɑːr juː
+How's it going? | 最近怎么样？ | haʊz ɪt' ˈɡoʊɪŋ
+What's up? | 怎么了？/ 最近忙啥？ | wʌts ˈʌp
+Nice to meet you. | 很高兴认识你。 | naɪs tə ˈmiːtʃ uː
+Good to see you. | 见到你真好。 | ɡʊ(d) tə ˈsiː juː
+How have you been? | 你最近过得怎么样？ | haʊ əv jə ˈbɪn
+Long time no see. | 好久不见。 | lɔːŋ taɪm noʊ ˈsiː
+How was your day? | 你今天过得怎么样？ | haʊ wəz jɚ ˈdeɪ
+How was your weekend? | 你周末过得怎么样？ | haʊ wəz jɚ ˈwiːkɛnd
+What's new? | 有什么新鲜事吗？ | wʌts ˈnuː
+I'm doing well, thanks. | 我挺好的，谢谢。 | aɪm ˈduːɪŋ ˈwɛl ˈθæŋks
+Not too bad. | 还不错。 | nɑːt' tuː ˈbæd
+Where are you from? | 你是哪里人？ | wɛr ər jə ˈfrʌm
+What do you do? | 你是做什么工作的？ | wʌt' də jə ˈduː
+Have a nice day! | 祝你今天愉快！ | hæv ə naɪs ˈdeɪ
+Have a good one! | 祝你愉快！ | hæv ə ˈɡʊd wʌn
+See you later. | 回头见。 | siː jə ˈleɪɾɚ
+See you tomorrow. | 明天见。 | siː jə təˈmɑːroʊ
+Take care. | 保重。 | teɪk' ˈkɛr
+I've got to go. | 我得走了。 | aɪv ˈɡɑːɾ ə ˈɡoʊ
+
+## 感谢与道歉
+Thank you so much. | 非常感谢。 | θæŋk juː ˈsoʊ mʌtʃ
+Thanks a lot. | 多谢。 | ˈθæŋks ə ˈlɑːt
+I really appreciate it. | 真的很感谢。 | aɪ ˈrɪli əˈpriːʃieɪɾ ɪt
+You're welcome. | 不客气。 | jɚ ˈwɛlkəm
+No problem. | 没问题。/ 不客气。 | noʊ ˈprɑːbləm
+Don't mention it. | 别客气。 | doʊn(t) ˈmɛnʃən ɪt
+It's my pleasure. | 这是我的荣幸。 | ɪts maɪ ˈplɛʒɚ
+Thanks for your help. | 谢谢你的帮助。 | ˈθæŋks fɚ jɚ ˈhɛlp
+I'm so sorry. | 我很抱歉。 | aɪm ˈsoʊ ˈsɑːri
+Sorry I'm late. | 抱歉我迟到了。 | ˈsɑːri aɪm ˈleɪt
+Sorry about that. | 这件事很抱歉。 | ˈsɑːri əˈbaʊt' ˈðæt
+It's all my fault. | 都是我的错。 | ɪts ˈɔːl maɪ ˈfɔːlt
+Don't worry about it. | 别担心这个。 | doʊn(t) ˈwɝːi əbaʊɾ ɪt
+That's all right. | 没关系。 | ðæts ɔːl ˈraɪt
+It's not a big deal. | 没什么大不了的。 | ɪts ˈnɑːɾ ə bɪɡ ˈdiːl
+Excuse me. | 打扰一下。 | ɪkˈskjuːz mi
+I didn't mean to. | 我不是故意的。 | aɪ ˈdɪdn(t) ˈmiːn tuː
+That's very kind of you. | 你真是太好了。 | ðæts ˈvɛri ˈkaɪnd əv juː
+I owe you one. | 我欠你一个人情。 | aɪ ˈoʊ jə wʌn
+It won't happen again. | 不会再发生了。 | ɪt' ˈwoʊn(t) ˈhæpən əˈɡɛn
+
+## 简短回应
+Of course. | 当然。 | əv ˈkɔːrs
+That sounds great. | 听起来不错。 | ðæt' saʊnz ˈɡreɪt
+That makes sense. | 有道理。 | ðæt' meɪks ˈsɛns
+I think so. | 我想是的。 | aɪ ˈθɪŋk soʊ
+I don't think so. | 我不这么认为。 | aɪ ˈdoʊn(t) ˈθɪŋk soʊ
+I hope so. | 希望如此。 | aɪ ˈhoʊp soʊ
+I guess so. | 我想是吧。 | aɪ ˈɡɛs soʊ
+Me too. | 我也是。 | miː ˈtuː
+Not really. | 不太是。 | nɑːt' ˈrɪli
+It depends. | 看情况。 | ɪt' dɪˈpɛndz
+I have no idea. | 我完全不知道。 | aɪ hæv ˈnoʊ aɪˈdiːə
+I don't know. | 我不知道。 | aɪ ˈdoʊn(t) ˈnoʊ
+I'm not sure. | 我不确定。 | aɪm ˈnɑːt' ˈʃʊr
+You're right. | 你说得对。 | jɚ ˈraɪt
+That's true. | 确实如此。 | ðæts ˈtruː
+Are you serious? | 你是认真的吗？ | ər jə ˈsɪriəs
+Are you kidding me? | 你在逗我吗？ | ər jə ˈkɪɾɪŋ mi
+No way! | 不可能！ | ˈnoʊ ˈweɪ
+Why not? | 为什么不呢？ | waɪ ˈnɑːt
+It's up to you. | 由你决定。 | ɪts ˈʌp tə ˈjuː
+
+## 日常提问
+What are you doing? | 你在做什么？ | wʌɾ ər jə ˈduːɪŋ
+What do you mean? | 你是什么意思？ | wʌt' də jə ˈmiːn
+What do you think? | 你觉得呢？ | wʌt' də jə ˈθɪŋk
+What happened? | 发生什么事了？ | wʌt' ˈhæpənd
+What's wrong? | 怎么了？ | wʌts ˈrɔːŋ
+What's the matter? | 怎么回事？ | wʌts ðə ˈmæɾɚ
+What time is it? | 现在几点？ | wʌt' ˈtaɪm ɪz ɪt
+What are you talking about? | 你在说什么？ | wʌɾ ər jə ˈtɔːkɪŋ əbaʊt
+What did you say? | 你刚才说什么？ | wʌt' dɪdʒ ə ˈseɪ
+Where are you going? | 你要去哪里？ | wɛr ər jə ˈɡoʊɪŋ
+Where did you get it? | 你在哪儿买到的？ | wɛr dɪdʒ ə ˈɡɛɾ ɪt
+Who is it? | 是谁呀？ | huː ˈɪz ɪt
+Who told you that? | 谁告诉你的？ | huː ˈtoʊldʒ ə ðæt
+When did you get here? | 你什么时候到的？ | wɛn dɪdʒ ə ˈɡɛt' hɪr
+Why did you do that? | 你为什么那样做？ | waɪ dɪdʒ ə ˈduː ðæt
+How do you know? | 你怎么知道的？ | haʊ də jə ˈnoʊ
+How long does it take? | 需要多长时间？ | haʊ ˈlɔːŋ dəz ɪt' ˈteɪk
+How old are you? | 你多大了？ | haʊ ˈoʊld ər juː
+Do you know what I mean? | 你明白我的意思吗？ | də jə ˈnoʊ wʌɾ aɪ ˈmiːn
+Is there anything else? | 还有别的事吗？ | ɪz ðɛr ˈɛniθɪŋ ˈɛls
+
+## 请求与帮助
+Can you help me? | 你能帮帮我吗？ | kən jə ˈhɛlp mi
+Can I help you? | 需要我帮忙吗？ | kən aɪ ˈhɛlp juː
+Could you do me a favor? | 能帮我个忙吗？ | kʊdʒ ə ˈduː mi ə ˈfeɪvɚ | Couldja do me a favor?
+Could you say that again? | 你能再说一遍吗？ | kʊdʒ ə ˈseɪ ðæɾ əˈɡɛn | Couldja say that again?
+Can I ask you something? | 我能问你点事吗？ | kən aɪ ˈæsk jə ˈsʌmθɪŋ
+Let me see. | 让我看看。 | lɛ(t) mi ˈsiː
+Let me know. | 告诉我一声。 | lɛ(t) mi ˈnoʊ
+Let me think about it. | 让我想想。 | lɛ(t) mi ˈθɪŋk əbaʊɾ ɪt
+Give me a second. | 等我一下。 | ˈɡɪ(v) mi ə ˈsɛkənd
+Give me a call. | 给我打个电话。 | ˈɡɪ(v) mi ə ˈkɔːl
+Wait a minute. | 等一下。 | ˈweɪɾ ə ˈmɪnɪt
+Hold on a second. | 稍等一下。 | ˈhoʊld ˈɑːn ə ˈsɛkənd
+Hurry up! | 快点！ | ˈhɝːi ˈʌp
+Come on in. | 快进来。 | ˈkʌm ɑːn ˈɪn
+Have a seat. | 请坐。 | ˈhæv ə ˈsiːt
+Help yourself. | 请随意。 | ˈhɛlp jɚˈsɛlf
+Would you mind waiting here? | 你介意在这儿等吗？ | wʊdʒ ə ˈmaɪn(d) ˈweɪɾɪŋ hɪr | Wouldja mind waiting here?
+Can you give me a hand? | 能搭把手吗？ | kən jə ˈɡɪ(v) mi ə ˈhænd
+Do you need any help? | 你需要帮忙吗？ | də jə ˈniːd ɛni ˈhɛlp
+Let me give you a ride. | 我开车送你吧。 | lɛ(t) mi ˈɡɪv jə ə ˈraɪd
+
+## 感受与状态
+I'm so tired. | 我好累。 | aɪm ˈsoʊ ˈtaɪɚd
+I'm starving. | 我饿死了。 | aɪm ˈstɑːrvɪŋ
+I'm not feeling well. | 我不太舒服。 | aɪm ˈnɑːt' ˈfiːlɪŋ ˈwɛl
+I have a headache. | 我头疼。 | aɪ ˈhæv ə ˈhɛdeɪk
+I'm a little nervous. | 我有点紧张。 | aɪm ə ˈlɪɾəl ˈnɝːvəs
+I'm really excited about it. | 我对此非常期待。 | aɪm ˈrɪli ɪkˈsaɪɾɪd əbaʊɾ ɪt
+I'm so happy for you. | 我真为你高兴。 | aɪm soʊ ˈhæpi fɚ juː
+I'm proud of you. | 我为你骄傲。 | aɪm ˈpraʊd əv juː
+I miss you. | 我想你。 | aɪ ˈmɪʃ uː
+I can't believe it. | 我简直不敢相信。 | aɪ ˈkæn(t) bəˈliːv ɪt
+I can't stand it. | 我受不了了。 | aɪ ˈkæn(t) ˈstænd ɪt
+I'm sick of it. | 我受够了。 | aɪm ˈsɪk əv ɪt
+I feel much better now. | 我现在感觉好多了。 | aɪ ˈfiːl mʌtʃ ˈbɛɾɚ naʊ
+I'm just kidding. | 我只是开玩笑。 | aɪm dʒʌs(t) ˈkɪɾɪŋ
+That's too bad. | 太遗憾了。 | ðæts ˈtuː ˈbæd
+What a surprise! | 真是个惊喜！ | wʌɾ ə sɚˈpraɪz
+It drives me crazy. | 这让我抓狂。 | ɪt' ˈdraɪvz mi ˈkreɪzi
+I'm in a good mood. | 我心情很好。 | aɪm ɪn ə ˈɡʊ(d) ˈmuːd
+I didn't sleep well last night. | 我昨晚没睡好。 | aɪ ˈdɪdn(t) ˈsliːp ˈwɛl læs(t) ˈnaɪt
+Are you okay? | 你还好吗？ | ər juː oʊˈkeɪ
+
+## 观点与想法
+I think it's a good idea. | 我觉得这是个好主意。 | aɪ ˈθɪŋk ɪts ə ˈɡʊd aɪˈdiːə
+In my opinion, it's worth it. | 在我看来，这很值得。 | ɪn ˈmaɪ əˈpɪnjən ɪts ˈwɝːθ ɪt
+I agree with you. | 我同意你的看法。 | aɪ əˈɡriː wɪð juː
+I don't agree with that. | 我不同意那一点。 | aɪ ˈdoʊnt əˈɡriː wɪð ˈðæt
+I changed my mind. | 我改主意了。 | aɪ ˈtʃeɪndʒ(d) maɪ ˈmaɪnd
+I have a question. | 我有个问题。 | aɪ ˈhæv ə ˈkwɛstʃən
+I don't get it. | 我没弄懂。 | aɪ ˈdoʊn(t) ˈɡɛɾ ɪt
+I see what you mean. | 我明白你的意思。 | aɪ ˈsiː wʌtʃ ə ˈmiːn | I see whatcha mean.
+I want to try it. | 我想试试。 | aɪ ˈwɑːn ə ˈtraɪ ɪt | I wanna try it.
+I'd love to. | 我很乐意。 | aɪd ˈlʌv tuː
+I'd like to think about it. | 我想考虑一下。 | aɪd ˈlaɪk tə ˈθɪŋk əbaʊɾ ɪt
+It doesn't matter. | 没关系，不重要。 | ɪt' ˈdʌzn(t) ˈmæɾɚ
+It's worth a try. | 值得一试。 | ɪts ˈwɝːθ ə ˈtraɪ
+You should give it a shot. | 你应该试一试。 | jə ʃʊ(d) ˈɡɪv ɪɾ ə ˈʃɑːt
+There's nothing I can do. | 我无能为力。 | ðɛrz ˈnʌθɪŋ aɪ kən ˈduː
+As far as I know, he's right. | 据我所知，他是对的。 | əz ˈfɑːr əz aɪ ˈnoʊ hiz ˈraɪt
+To be honest, I forgot. | 说实话，我忘了。 | tə bi ˈɑːnɪst aɪ fɚˈɡɑːt
+It's not what I expected. | 这和我预想的不一样。 | ɪts ˈnɑːt' wʌɾ aɪ ɪkˈspɛktɪd
+That's not the point. | 那不是重点。 | ðæts ˈnɑːt' ðə ˈpɔɪnt
+You have a point. | 你说得有道理。 | juː ˈhæv ə ˈpɔɪnt
+
+## 计划与约会
+What are you up to tonight? | 你今晚有什么安排？ | wʌɾ ər jə ˈʌp tə təˈnaɪt
+Are you free this weekend? | 你这周末有空吗？ | ər jə ˈfriː ðɪs ˈwiːkɛnd
+Do you want to come with us? | 你想和我们一起来吗？ | də jə ˈwɑːn ə ˈkʌm wɪð ʌs | Do you wanna come with us?
+Let's get together sometime. | 我们改天聚聚吧。 | lɛts ˈɡɛt' təˈɡɛðɚ ˈsʌmtaɪm
+Let's get started. | 我们开始吧。 | lɛts ˈɡɛt' ˈstɑːrɾɪd
+Let's take a break. | 我们休息一下吧。 | lɛts ˈteɪk ə ˈbreɪk
+Let's go for a walk. | 我们去散步吧。 | lɛts ˈɡoʊ fɚ ə ˈwɔːk
+What time should we meet? | 我们几点见面？ | wʌt' ˈtaɪm ʃʊ(d) wi ˈmiːt
+I'll pick you up at eight. | 我八点来接你。 | aɪl ˈpɪk jə ˈʌp ət ˈeɪt
+I'll be there in five minutes. | 我五分钟后到。 | aɪl bi ˈðɛr ɪn ˈfaɪv ˈmɪnɪts
+I'm on my way. | 我在路上了。 | aɪm ˈɑːn maɪ ˈweɪ
+I'm looking forward to it. | 我很期待。 | aɪm ˈlʊkɪŋ ˈfɔːrwɚd tu ɪt
+I'm going to stay home tonight. | 我今晚打算待在家里。 | aɪm ˈɡʌn ə ˈsteɪ ˈhoʊm təˈnaɪt | I'm gonna stay home tonight.
+I have other plans. | 我有别的安排了。 | aɪ hæv ˈʌðɚ ˈplænz
+Maybe next time. | 下次吧。 | ˈmeɪbi ˈnɛks(t) taɪm
+Can we make it another day? | 我们能改天吗？ | kən wi ˈmeɪk ɪɾ əˈnʌðɚ ˈdeɪ
+Something came up. | 我临时有事。 | ˈsʌmθɪŋ keɪm ˈʌp
+Did you have a good time? | 你玩得开心吗？ | dɪdʒ ə ˈhæv ə ɡʊ(d) ˈtaɪm
+Say hi to your family for me. | 代我向你家人问好。 | seɪ ˈhaɪ tə jɚ ˈfæməli fɚ mi
+Keep in touch. | 保持联系。 | ˈkiːp ɪn ˈtʌtʃ
+
+## 餐饮购物出行
+Can I get a cup of coffee? | 能给我来杯咖啡吗？ | kən aɪ ˈɡɛɾ ə ˈkʌp əv ˈkɔːfi
+I'd like to order, please. | 我想点餐。 | aɪd ˈlaɪk tə ˈɔːrdɚ ˈpliːz
+What would you like to drink? | 你想喝点什么？ | wʌt' wʊdʒ ə ˈlaɪk tə ˈdrɪŋk | What wouldja like to drink?
+I'll have the same. | 我要一样的。 | aɪl hæv ðə ˈseɪm
+Can I have the check, please? | 请给我结账，好吗？ | kən aɪ ˈhæv ðə ˈtʃɛk ˈpliːz
+It's on me. | 我请客。 | ɪts ɑːn ˈmiː
+For here or to go? | 堂食还是带走？ | fɚ ˈhɪr ɚ tə ˈɡoʊ
+How much is it? | 多少钱？ | haʊ ˈmʌtʃ ɪz ɪt
+I'm just looking around. | 我只是随便看看。 | aɪm dʒʌs(t) ˈlʊkɪŋ əˈraʊnd
+Can I try it on? | 我能试穿一下吗？ | kən aɪ ˈtraɪ ɪɾ ˈɑːn
+I'll take it. | 我买了。 | aɪl ˈteɪk ɪt
+Can I pay by card? | 我能刷卡吗？ | kən aɪ ˈpeɪ baɪ ˈkɑːrd
+It's a little expensive. | 有点贵。 | ɪts ə ˈlɪɾəl ɪkˈspɛnsɪv
+Do you have it in a larger size? | 这个有大一点的尺码吗？ | də jə ˈhæv ɪɾ ɪn ə ˈlɑːrdʒɚ ˈsaɪz
+Where is the restroom? | 洗手间在哪里？ | ˈwɛr ɪz ðə ˈrɛstruːm
+How do I get to the airport? | 去机场怎么走？ | haʊ də aɪ ˈɡɛt' tə ði ˈɛrpɔːrt
+Is it far from here? | 离这里远吗？ | ɪz ɪt' ˈfɑːr frəm ˈhɪr
+Turn left at the corner. | 在拐角处左转。 | tɝːn ˈlɛft ət' ðə ˈkɔːrnɚ
+I think I'm lost. | 我想我迷路了。 | aɪ ˈθɪŋk aɪm ˈlɔːst
+I'd like to check in. | 我想办理入住。 | aɪd ˈlaɪk tə ˈtʃɛk ˈɪn
+
+## 工作与沟通
+Can I talk to you for a minute? | 能和你谈一下吗？ | kən aɪ ˈtɔːk tə jə fɚ ə ˈmɪnɪt
+I'm kind of busy right now. | 我现在有点忙。 | aɪm ˈkaɪnd ə ˈbɪzi ˈraɪt' ˈnaʊ | I'm kinda busy right now.
+I'll get back to you. | 我稍后回复你。 | aɪl ˈɡɛt' ˈbæk tə juː
+I'll take care of it. | 我来处理。 | aɪl ˈteɪk' ˈkɛr əv ɪt
+I'm working on it. | 我正在处理。 | aɪm ˈwɝːkɪŋ ɑːn ɪt
+Could you send me an email? | 你能给我发封邮件吗？ | kʊdʒ ə ˈsɛn(d) mi ən ˈiːmeɪl | Couldja send me an email?
+Did you get my message? | 你收到我的消息了吗？ | dɪdʒ ə ˈɡɛt' maɪ ˈmɛsɪdʒ
+Can you hear me? | 你能听到我说话吗？ | kən jə ˈhɪr mi
+Could you speak a little slower? | 你能说慢一点吗？ | kʊdʒ ə ˈspiːk ə ˈlɪɾəl ˈsloʊɚ | Couldja speak a little slower?
+How do you spell that? | 那个怎么拼写？ | haʊ də jə ˈspɛl ðæt
+What does it mean? | 这是什么意思？ | wʌt' dəz ɪt' ˈmiːn
+My English is not very good. | 我的英语不太好。 | maɪ ˈɪŋɡlɪʃ ɪz ˈnɑːt' ˈvɛri ˈɡʊd
+Take your time. | 慢慢来。 | ˈteɪk jɚ ˈtaɪm
+Good job! | 干得好！ | ˈɡʊd ˈdʒɑːb
+Keep up the good work. | 继续保持。 | ˈkiːp ˈʌp ðə ˈɡʊd ˈwɝːk
+We're running out of time. | 我们快没时间了。 | wɚ ˈrʌnɪŋ ˈaʊɾ əv ˈtaɪm
+It's time to go home. | 该回家了。 | ɪts ˈtaɪm tə ɡoʊ ˈhoʊm
+I have to go to work. | 我得去上班了。 | aɪ ˈhæf tə ˈɡoʊ tə ˈwɝːk
+Don't give up. | 别放弃。 | ˈdoʊn(t) ˈɡɪv ˈʌp
+Everything will be fine. | 一切都会好的。 | ˈɛvriθɪŋ wəl bi ˈfaɪn
+
+## 讲述经历
+I went there last year. | 我去年去过那里。
+I've never been there before. | 我以前从没去过那里。
+I used to live in Beijing. | 我以前住在北京。
+I used to play basketball every day. | 我以前每天打篮球。
+I grew up in a small town. | 我在一个小镇长大。
+I just got back from work. | 我刚下班回来。
+I just woke up. | 我刚睡醒。
+I ran into an old friend yesterday. | 我昨天偶遇了一位老朋友。
+We met in college. | 我们是在大学认识的。
+We've known each other for years. | 我们认识好多年了。
+It happened a long time ago. | 那是很久以前的事了。
+It was raining when I left. | 我出门的时候在下雨。
+I was about to call you. | 我正要给你打电话。
+I was thinking about you. | 我刚才正想着你。
+I lost my wallet on the train. | 我在火车上丢了钱包。
+I left my keys at home. | 我把钥匙忘在家里了。
+I missed the bus this morning. | 我今天早上没赶上公交。
+I got stuck in traffic. | 我堵在路上了。
+I stayed up late last night. | 我昨晚熬夜了。
+I had a great time. | 我玩得很开心。
+It was the best trip ever. | 那是最棒的一次旅行。
+I was so nervous at first. | 我一开始特别紧张。
+I didn't know what to do. | 我当时不知道该怎么办。
+I couldn't stop laughing. | 我笑得停不下来。
+I almost forgot about it. | 我差点忘了这件事。
+I've been there twice. | 我去过那里两次。
+I've heard a lot about you. | 久仰大名。
+I've already seen that movie. | 我已经看过那部电影了。
+I haven't seen her in months. | 我好几个月没见到她了。
+I've been waiting for an hour. | 我已经等了一个小时。
+I've been really busy lately. | 我最近真的很忙。
+I moved here three years ago. | 我三年前搬到这里。
+I quit my job last month. | 我上个月辞职了。
+Nothing special happened today. | 今天没什么特别的事。
+I spent the whole day at home. | 我一整天都待在家里。
+I took a day off. | 我请了一天假。
+That's how we met. | 我们就是这样认识的。
+Then he just walked away. | 然后他就走开了。
+In the end, everything worked out. | 最后一切都顺利解决了。
+I'll never forget that day. | 我永远不会忘记那一天。
+
+## 追问与接话
+Really? Tell me more. | 真的吗？再多说说。
+And then what happened? | 然后发生了什么？
+What did he say? | 他说了什么？
+How did it go? | 事情进行得怎么样？
+What was it like? | 那是什么感觉？
+How did you find out? | 你是怎么发现的？
+What makes you say that? | 你为什么这么说？
+What do you mean by that? | 你那么说是什么意思？
+Can you give me an example? | 你能给我举个例子吗？
+Are you sure about that? | 你确定吗？
+Is that so? | 是这样吗？
+You did what? | 你干了什么？
+That's interesting. | 真有意思。
+I didn't know that. | 我都不知道这件事。
+Good for you! | 真为你高兴！
+Lucky you! | 你真幸运！
+Same here. | 我也一样。
+Neither do I. | 我也不。
+I feel the same way. | 我也有同感。
+I know what you mean. | 我懂你的意思。
+I know how you feel. | 我明白你的感受。
+Tell me about it. | 可不是嘛。
+You can say that again. | 你说得太对了。
+That reminds me of something. | 这让我想起了一件事。
+By the way, are you hungry? | 对了，你饿不饿？
+Speaking of food, let's eat. | 说到吃的，我们去吃饭吧。
+Anyway, I should get going. | 总之，我该走了。
+Where was I? | 我刚才说到哪儿了？
+What were you saying? | 你刚才在说什么？
+Sorry, go ahead. | 不好意思，你先说。
+You go first. | 你先来。
+Let me put it this way. | 我这么说吧。
+In other words, it's too late. | 换句话说，已经太晚了。
+Long story short, we broke up. | 长话短说，我们分手了。
+Guess what? | 你猜怎么着？
+You won't believe this. | 说出来你都不信。
+Did I tell you about my trip? | 我跟你说过我的旅行吗？
+Never mind. | 没事，算了。
+Forget about it. | 别提了，算了吧。
+Let's change the subject. | 我们换个话题吧。
+
+## 描述人物
+What's he like? | 他是个什么样的人？
+What does she look like? | 她长什么样？
+She's really easy to talk to. | 她很好聊。
+He's a good listener. | 他很会倾听。
+He's kind of shy. | 他有点害羞。
+She has long dark hair. | 她有一头深色长发。
+He's taller than me. | 他比我高。
+You look just like your father. | 你长得真像你爸爸。
+She looks young for her age. | 她看起来比实际年龄小。
+He's in his thirties. | 他三十多岁。
+He's got a great sense of humor. | 他很有幽默感。
+She always makes me laugh. | 她总能逗我笑。
+He never gives up. | 他从不放弃。
+She works really hard. | 她工作非常努力。
+He can be a little stubborn. | 他有时有点固执。
+She's a morning person. | 她是早起型的人。
+I'm not a morning person. | 我不是能早起的人。
+He's such a nice guy. | 他人真好。
+She's the smartest person I know. | 她是我认识的最聪明的人。
+You can count on him. | 你可以信赖他。
+He talks too much. | 他话太多了。
+She's afraid of dogs. | 她怕狗。
+We have a lot in common. | 我们有很多共同点。
+We don't get along very well. | 我们相处得不太好。
+He's one of my best friends. | 他是我最好的朋友之一。
+She's my roommate. | 她是我室友。
+He's new here. | 他是新来的。
+Do you know that guy? | 你认识那个人吗？
+Who's that over there? | 那边那个人是谁？
+He reminds me of my brother. | 他让我想起我哥哥。
+She's good with kids. | 她很会带孩子。
+He's always late. | 他总是迟到。
+She speaks three languages. | 她会说三种语言。
+He's not in the mood. | 他没心情。
+She seems upset. | 她看起来不太高兴。
+He looks familiar. | 他看着眼熟。
+You haven't changed a bit. | 你一点都没变。
+You look great today. | 你今天看起来真棒。
+I look terrible in photos. | 我不上相。
+People say we look alike. | 别人说我们长得很像。
+
+## 家庭与关系
+Do you have any brothers or sisters? | 你有兄弟姐妹吗？
+I have an older sister. | 我有一个姐姐。
+I'm an only child. | 我是独生子女。
+Are you married? | 你结婚了吗？
+I'm single. | 我单身。
+We've been married for ten years. | 我们结婚十年了。
+Are you seeing anyone? | 你在和谁交往吗？
+How did you two meet? | 你们俩是怎么认识的？
+We're just friends. | 我们只是朋友。
+They're getting married in June. | 他们六月结婚。
+Do you have kids? | 你有孩子吗？
+We have two kids. | 我们有两个孩子。
+My son just started school. | 我儿子刚上学。
+My daughter is five years old. | 我女儿五岁了。
+How old are your kids? | 你的孩子们多大了？
+She's having a baby. | 她要生宝宝了。
+My parents live nearby. | 我父母住在附近。
+I call my mom every week. | 我每周给妈妈打电话。
+How's your family doing? | 你家人都好吗？
+I come from a big family. | 我来自一个大家庭。
+I take after my mother. | 我长得像我妈妈。
+I need to pick up my kids. | 我得去接孩子。
+Who's watching the kids? | 谁在看孩子？
+Did you do your homework? | 你做作业了吗？
+Go brush your teeth. | 去刷牙。
+It's time for bed. | 该睡觉了。
+Sweet dreams. | 做个好梦。
+Dinner's ready! | 开饭啦！
+Can you set the table? | 你能摆一下餐具吗？
+Clean up your room, please. | 请收拾一下你的房间。
+Be nice to your sister. | 对你妹妹好一点。
+I love you so much. | 我非常爱你。
+I love spending time with you. | 我喜欢和你在一起的时光。
+We had a big fight. | 我们大吵了一架。
+We made up last night. | 我们昨晚和好了。
+You mean a lot to me. | 你对我很重要。
+I trust you. | 我信任你。
+Give him my best. | 代我向他问好。
+Can I bring a friend? | 我可以带个朋友吗？
+Make yourself at home. | 当自己家一样，别客气。
+
+## 看病与身体
+I don't feel so good. | 我感觉不太好。
+I think I'm getting sick. | 我好像要生病了。
+I have a cold. | 我感冒了。
+I have a fever. | 我发烧了。
+I have a sore throat. | 我嗓子疼。
+My stomach hurts. | 我肚子疼。
+My back is killing me. | 我的背疼死了。
+I can't stop coughing. | 我一直咳嗽。
+I feel dizzy. | 我头晕。
+I feel like throwing up. | 我想吐。
+I hurt my knee. | 我伤到膝盖了。
+I cut my finger. | 我割到手指了。
+It hurts right here. | 就是这里疼。
+How long have you felt this way? | 你这样多久了？
+It started two days ago. | 两天前开始的。
+I need to see a doctor. | 我需要看医生。
+I'd like to make an appointment. | 我想预约。
+Is there a pharmacy nearby? | 附近有药店吗？
+Are you taking any medicine? | 你在吃什么药吗？
+I'm allergic to peanuts. | 我对花生过敏。
+Take this twice a day. | 这个每天吃两次。
+Take a deep breath. | 深呼吸。
+You should get some rest. | 你应该休息一下。
+Drink plenty of water. | 多喝水。
+Did you take your medicine? | 你吃药了吗？
+Is it serious? | 严重吗？
+It's nothing serious. | 不严重。
+I'm feeling a lot better. | 我感觉好多了。
+Get well soon! | 早日康复！
+I need to go to the hospital. | 我需要去医院。
+Call an ambulance! | 快叫救护车！
+I'm trying to lose weight. | 我在努力减肥。
+I go to the gym after work. | 我下班后去健身。
+I need more exercise. | 我需要多锻炼。
+I haven't been sleeping well. | 我最近一直睡不好。
+I'm exhausted. | 我累坏了。
+I could use some coffee. | 我真想来杯咖啡。
+You look tired. | 你看起来很累。
+You don't look so good. | 你脸色不太好。
+Take it easy. | 放轻松，别太累。
+
+## 打电话
+Hello, who's calling? | 你好，请问是哪位？
+May I speak to Tom, please? | 请问汤姆在吗？
+This is Tom speaking. | 我就是汤姆。
+Hold on, please. | 请稍等，别挂。
+Let me call you back. | 我给你回电话吧。
+Can I call you back later? | 我能晚点给你回电话吗？
+Can I leave a message? | 我可以留个言吗？
+He's not here right now. | 他现在不在。
+She's on another call. | 她正在接另一个电话。
+I'll tell him you called. | 我会告诉他你来过电话。
+What's your phone number? | 你的电话号码是多少？
+I think you have the wrong number. | 我想你打错了。
+I can't hear you very well. | 我听不太清楚。
+You're breaking up. | 你的声音断断续续的。
+The signal is really bad here. | 这里信号很差。
+Can you speak up a little? | 你能大声一点吗？
+My phone is about to die. | 我手机快没电了。
+Sorry, I missed your call. | 抱歉，没接到你的电话。
+I was in a meeting. | 我刚才在开会。
+Is this a good time to talk? | 现在方便说话吗？
+I'll call you when I get there. | 我到了给你打电话。
+Text me when you get home. | 到家给我发个消息。
+Why didn't you answer the phone? | 你为什么不接电话？
+Nobody's answering. | 没人接听。
+Can you put him on the phone? | 你能让他接电话吗？
+I'll put you on speaker. | 我开一下免提。
+Thanks for calling. | 谢谢你的来电。
+Talk to you later. | 回头再聊。
+I have to hang up now. | 我得挂了。
+Don't hang up on me. | 别挂我电话。
+What can I do for you? | 有什么可以帮您？
+Could you spell your name? | 你能拼一下你的名字吗？
+Let me write that down. | 我记一下。
+Let me check my calendar. | 我看看我的日程。
+I'm calling about the apartment. | 我打电话来问公寓的事。
+Did you get my text? | 你收到我的短信了吗？
+I'll send you the address. | 我把地址发给你。
+Send me a picture. | 发张照片给我。
+Give me your email address. | 把你的邮箱给我。
+Let's do a video call. | 我们视频通话吧。
+
+## 租房与居家
+I'm looking for an apartment. | 我在找公寓。
+How much is the rent? | 房租多少？
+Does it include utilities? | 包水电吗？
+When can I move in? | 我什么时候能搬进去？
+Can I see the kitchen? | 我可以看看厨房吗？
+How many bedrooms does it have? | 有几间卧室？
+It's close to the subway. | 离地铁很近。
+The neighborhood is really quiet. | 这一带很安静。
+I just moved in. | 我刚搬进来。
+We're moving next week. | 我们下周搬家。
+Do you live around here? | 你住在这附近吗？
+I live by *myself. | 我一个人住。
+I live on the third floor. | 我住三楼。
+The heater isn't working. | 暖气坏了。
+The sink is leaking. | 水槽漏水了。
+The toilet is clogged. | 马桶堵了。
+The power went out. | 停电了。
+There's no hot water. | 没有热水。
+Can you fix it today? | 你今天能修好吗？
+When can you come over? | 你什么时候能过来？
+Turn off the lights. | 把灯关掉。
+Can you turn on the TV? | 你能打开电视吗？
+Turn it down, please. | 请把声音调小一点。
+Close the door, please. | 请关门。
+Do you mind if I open the window? | 我开一下窗户你介意吗？
+I need to do the laundry. | 我得洗衣服了。
+It's your turn to do the dishes. | 该你洗碗了。
+Can you take out the trash? | 你能把垃圾倒了吗？
+The house is a mess. | 家里一团糟。
+I'll clean it up. | 我来收拾。
+Where did you put my keys? | 你把我的钥匙放哪儿了？
+It's on the table. | 在桌子上。
+It's in the top drawer. | 在最上面的抽屉里。
+I can't find my glasses. | 我找不到眼镜了。
+Someone's at the door. | 有人在门口。
+Lock the door when you leave. | 走的时候锁门。
+We're out of milk. | 牛奶没有了。
+We need to buy some eggs. | 我们得买点鸡蛋。
+Make sure the stove is off. | 确认炉子关了。
+I locked myself out. | 我把自己锁在外面了。
+
+## 天气与季节
+What's the weather like today? | 今天天气怎么样？
+It's a beautiful day. | 今天天气真好。
+It's freezing outside. | 外面冷死了。
+It's so hot today. | 今天好热。
+It's getting cold. | 天变冷了。
+It's really humid. | 真潮湿。
+It's pouring outside. | 外面在下大雨。
+It looks like it's going to rain. | 看起来要下雨了。
+Is it going to snow tomorrow? | 明天会下雪吗？
+Don't forget your umbrella. | 别忘了带伞。
+Take a jacket with you. | 带件外套。
+I hope it stops soon. | 希望雨快点停。
+The sun is finally out. | 太阳终于出来了。
+It's windy today. | 今天风很大。
+It's cloudy but warm. | 多云但很暖和。
+I love this weather. | 我喜欢这种天气。
+I can't stand the heat. | 我受不了这么热。
+Summer is my favorite season. | 夏天是我最喜欢的季节。
+It gets dark so early now. | 现在天黑得真早。
+Winter is almost over. | 冬天快结束了。
+The leaves are changing color. | 树叶在变颜色。
+It never snows here. | 这里从不下雪。
+How cold does it get here? | 这里最冷有多冷？
+Did you check the forecast? | 你看天气预报了吗？
+We might get a storm tonight. | 今晚可能有暴风雨。
+I got caught in the rain. | 我淋雨了。
+I'm soaking wet. | 我全身都湿透了。
+Put on something warm. | 穿暖和点。
+Are you cold? | 你冷吗？
+I'm freezing. | 我冻僵了。
+Let's go outside. | 我们出去吧。
+Let's stay inside today. | 今天我们待在屋里吧。
+What a lovely morning! | 多美好的早晨！
+The roads are icy. | 路面结冰了。
+Drive carefully. | 小心开车。
+It's supposed to clear up later. | 晚些时候应该会放晴。
+It rained all night. | 下了一整夜的雨。
+The sky is so clear tonight. | 今晚的天空好清澈。
+Perfect weather for a picnic. | 真是适合野餐的好天气。
+It feels like spring. | 感觉像春天一样。
+
+## 餐厅与美食
+Are you ready to order? | 可以点餐了吗？
+We need a few more minutes. | 我们还需要几分钟。
+A table for two, please. | 两位，谢谢。
+Do you have a reservation? | 您有预订吗？
+How long is the wait? | 要等多久？
+What do you recommend? | 你有什么推荐？
+What's good here? | 这里什么好吃？
+Can I see the menu? | 我能看一下菜单吗？
+I'll have the chicken. | 我要鸡肉。
+No onions, please. | 请不要放洋葱。
+Is it spicy? | 这个辣吗？
+I don't eat meat. | 我不吃肉。
+Can I get some water? | 能给我来点水吗？
+Can I get this to go? | 这个可以打包吗？
+Could we get another fork? | 能再给我们一把叉子吗？
+It smells amazing. | 闻起来真香。
+This is delicious. | 这个真好吃。
+It tastes a little salty. | 吃起来有点咸。
+This isn't what I ordered. | 这不是我点的。
+The food is getting cold. | 菜要凉了。
+I'm full. | 我吃饱了。
+I'm still hungry. | 我还是饿。
+Do you want some dessert? | 你想来点甜点吗？
+Save some for me. | 给我留点。
+Try some of this. | 尝尝这个。
+Have you eaten yet? | 你吃饭了吗？
+What's for dinner? | 晚饭吃什么？
+Let's eat out tonight. | 今晚我们出去吃吧。
+I'm in the mood for pizza. | 我想吃披萨。
+How about some noodles? | 来点面条怎么样？
+I feel like Chinese food. | 我想吃中餐。
+I'll cook tonight. | 今晚我做饭。
+Do you need help in the kitchen? | 厨房需要帮忙吗？
+Do you take cream or sugar? | 你要加奶还是糖？
+Cheers! | 干杯！
+Let's split the bill. | 我们分开付吧。
+Keep the change. | 不用找了。
+Dinner was wonderful. | 晚餐太棒了。
+I'm a terrible cook. | 我厨艺很差。
+Let's grab a bite. | 我们去吃点东西吧。
+
+## 购物与退换
+Can I help you find something? | 需要我帮您找什么吗？
+I'm looking for a gift. | 我在找礼物。
+Do you have this in black? | 这个有黑色的吗？
+What size are you? | 你穿多大码？
+I need a smaller size. | 我需要小一号的。
+Where's the fitting room? | 试衣间在哪里？
+It doesn't fit. | 不合身。
+It's too tight. | 太紧了。
+It fits perfectly. | 非常合身。
+How does it look? | 看起来怎么样？
+It looks good on you. | 你穿着很好看。
+That color suits you. | 那个颜色很适合你。
+Is this on sale? | 这个打折吗？
+Can you give me a discount? | 能给我打个折吗？
+That's a good deal. | 这个很划算。
+That's too much for me. | 对我来说太贵了。
+Do you have anything cheaper? | 有便宜一点的吗？
+I'll think about it. | 我考虑一下。
+I'll take both of them. | 两个我都要了。
+Can I pay in cash? | 我可以付现金吗？
+Can I have a receipt? | 能给我收据吗？
+Do you need a bag? | 需要袋子吗？
+I'd like to return this. | 我想退掉这个。
+Can I get a refund? | 我可以退款吗？
+Can I exchange it for another one? | 我能换一个吗？
+It's broken. | 它坏了。
+It stopped working yesterday. | 它昨天就不能用了。
+I bought it online. | 我在网上买的。
+Shipping is free. | 免运费。
+It should arrive on Friday. | 应该星期五到。
+My package never came. | 我的包裹一直没到。
+Are you in line? | 你在排队吗？
+The line is so long. | 队好长。
+What time do you close? | 你们几点关门？
+Are you open on Sundays? | 你们星期天营业吗？
+It's sold out. | 卖完了。
+When will you have more? | 什么时候会再有货？
+Where can I find the milk? | 牛奶在哪里？
+I don't really need it. | 我其实不需要它。
+I spent way too much money. | 我花太多钱了。
+
+## 出行与问路
+Excuse me, I need some help. | 打扰一下，我需要帮忙。
+Can you show me on the map? | 能在地图上指给我看吗？
+How do I get downtown? | 去市中心怎么走？
+Go straight for two blocks. | 直走两个街区。
+Turn right at the light. | 在红绿灯处右转。
+It's across the street. | 就在街对面。
+It's next to the bank. | 在银行旁边。
+It's just around the corner. | 就在拐角处。
+You can't miss it. | 你一定能看到的。
+You're going the wrong way. | 你走错方向了。
+Can I walk there? | 我能走过去吗？
+It's a ten minute walk. | 步行十分钟。
+Which bus should I take? | 我该坐哪路公交？
+Where's the bus stop? | 公交站在哪里？
+Does this train go downtown? | 这趟车去市中心吗？
+Where do I get off? | 我在哪里下车？
+Get off at the next stop. | 下一站下车。
+Is this seat taken? | 这个座位有人吗？
+How often does the bus come? | 公交多久来一趟？
+The train is delayed. | 火车晚点了。
+We're going to miss our flight. | 我们要赶不上飞机了。
+What time is boarding? | 几点登机？
+Where's the gate? | 登机口在哪里？
+I'd like a window seat. | 我想要靠窗的座位。
+I only have a carry *on. | 我只有一件随身行李。
+My luggage is missing. | 我的行李不见了。
+I have a reservation. | 我有预订。
+What time is checkout? | 几点退房？
+Is breakfast included? | 含早餐吗？
+Could I have a wake up call? | 可以给我叫早吗？
+The key doesn't work. | 房卡打不开门。
+Can you call me a cab? | 能帮我叫辆出租车吗？
+Take me to this address, please. | 请带我去这个地址。
+Please stop here. | 请在这里停。
+Can you drop me off here? | 能让我在这儿下车吗？
+How long will it take? | 要多长时间？
+Are we there yet? | 我们到了吗？
+We're almost there. | 我们快到了。
+Can you take a picture of us? | 能帮我们拍张照吗？
+Have a safe trip! | 一路平安！
+
+## 工作与会议
+Where do you work? | 你在哪里工作？
+I work from home. | 我在家办公。
+I work in sales. | 我做销售工作。
+How do you like your new job? | 新工作怎么样？
+I love what I do. | 我热爱我的工作。
+I'm swamped with work. | 我忙得不可开交。
+I have a meeting at two. | 我两点有个会。
+Let's get down to business. | 我们谈正事吧。
+Can everyone see my screen? | 大家能看到我的屏幕吗？
+You're on mute. | 你静音了。
+Does anyone have any questions? | 有人有问题吗？
+Let's move on. | 我们继续下一项。
+Can we talk about this later? | 我们晚点再谈这个可以吗？
+What's the deadline? | 截止日期是什么时候？
+It's due on Friday. | 星期五截止。
+I need more time. | 我需要更多时间。
+Can you finish it by Monday? | 你星期一之前能完成吗？
+I'll do my best. | 我会尽力的。
+I'm almost done. | 我快做完了。
+It's taking longer than I expected. | 花的时间比我预想的长。
+I'll have it ready tomorrow. | 我明天会准备好。
+Can you take a look at this? | 你能看一下这个吗？
+I'll look into it. | 我会去了解一下。
+Let me double check. | 我再确认一下。
+I made a mistake. | 我犯了个错误。
+Let's fix it together. | 我们一起解决吧。
+Who's in charge here? | 这里谁负责？
+I'll let you know as soon as I can. | 我会尽快告诉你。
+Please keep me posted. | 有进展请告诉我。
+Thanks for the update. | 谢谢你告知进展。
+Great work, everyone. | 大家干得漂亮。
+Let's call it a day. | 今天就到这里吧。
+I have to work late tonight. | 我今晚得加班。
+I'm taking tomorrow off. | 我明天休息。
+I got promoted! | 我升职了！
+I'm looking for a new job. | 我在找新工作。
+I have an interview tomorrow. | 我明天有个面试。
+When can you start? | 你什么时候能开始上班？
+My boss is out of town. | 我老板出差了。
+Can we reschedule the meeting? | 会议能改时间吗？
+
+## 学习与语言
+How do you say this in English? | 这个用英语怎么说？
+What does this word mean? | 这个词是什么意思？
+How do you pronounce this word? | 这个词怎么发音？
+Did I say that right? | 我说对了吗？
+Please correct me if I'm wrong. | 我要是说错了请纠正我。
+Could you repeat that, please? | 请再说一遍好吗？
+Sorry, I didn't catch that. | 抱歉，我没听清。
+I don't understand. | 我不明白。
+Now I get it. | 现在我懂了。
+Can you explain it again? | 你能再解释一遍吗？
+I'm still learning. | 我还在学习。
+I've been learning English for two years. | 我学英语两年了。
+I want to improve my English. | 我想提高英语水平。
+I practice every day. | 我每天都练习。
+Your English is really good. | 你的英语真好。
+I'm not used to speaking English. | 我不习惯说英语。
+What's the difference? | 有什么区别？
+What's the answer? | 答案是什么？
+That's a good question. | 这是个好问题。
+I have no clue. | 我一点头绪都没有。
+It's on the tip of my tongue. | 话到嘴边想不起来了。
+What are you studying? | 你在学什么专业？
+I'm studying for an exam. | 我在备考。
+I passed the test! | 我考试通过了！
+I failed my driving test. | 我驾照考试没过。
+The test was really hard. | 考试真的很难。
+It was easier than I thought. | 比我想的容易。
+Can I borrow your notes? | 能借我看看你的笔记吗？
+Do you have a pen? | 你有笔吗？
+What page are we on? | 我们在第几页？
+When does the class start? | 几点上课？
+Who's your teacher? | 你的老师是谁？
+I'm reading a good book. | 我在读一本好书。
+Practice makes perfect. | 熟能生巧。
+You're getting better every day. | 你每天都在进步。
+Don't be afraid of making mistakes. | 别怕犯错。
+Let me try again. | 让我再试一次。
+I learned something new today. | 我今天学到了新东西。
+I can't remember her name. | 我记不起她的名字了。
+Write it down so you don't forget. | 写下来，免得忘了。
+
+## 手机与网络
+What's the password? | 密码是什么？
+Do you have free wifi? | 有免费无线网吗？
+The internet is so slow. | 网速太慢了。
+I can't get online. | 我上不了网。
+My phone is dead. | 我手机没电了。
+Can I borrow your charger? | 能借用一下你的充电器吗？
+Where can I charge my phone? | 我可以在哪里给手机充电？
+My screen is cracked. | 我的屏幕碎了。
+My computer keeps freezing. | 我的电脑老是死机。
+Try turning it off and on again. | 试试关机再重启。
+Did you save the file? | 你保存文件了吗？
+I deleted it by accident. | 我不小心删掉了。
+Can you send me the link? | 能把链接发给我吗？
+Click on the link. | 点击链接。
+I forgot my password. | 我忘了密码。
+How does this app work? | 这个应用怎么用？
+You need to update the app. | 你需要更新这个应用。
+I'll look it up. | 我查一下。
+Just search for it online. | 上网搜一下就行。
+I saw it on the news. | 我在新闻上看到的。
+Did you see my post? | 你看到我发的帖子了吗？
+Add me as a friend. | 加我好友吧。
+I don't use social media. | 我不用社交媒体。
+Stop looking at your phone. | 别看手机了。
+Put your phone away. | 把手机收起来。
+I spend too much time online. | 我上网时间太多了。
+That video was hilarious. | 那个视频太搞笑了。
+Have you seen this show? | 你看过这个节目吗？
+No spoilers, please! | 请别剧透！
+What are you watching? | 你在看什么？
+There's nothing good on TV. | 电视上没什么好看的。
+Can you print this for me? | 你能帮我打印这个吗？
+The printer is out of paper. | 打印机没纸了。
+It won't turn on. | 开不了机。
+Is the battery low? | 是电量低了吗？
+I need a new phone. | 我需要一部新手机。
+I'll share my screen. | 我来共享屏幕。
+My camera isn't working. | 我的摄像头坏了。
+I didn't get your email. | 我没收到你的邮件。
+Check your messages. | 看一下你的消息。
+
+## 兴趣与娱乐
+What do you do for fun? | 你平时有什么消遣？
+What kind of music do you like? | 你喜欢什么类型的音乐？
+What's your favorite movie? | 你最喜欢的电影是什么？
+I'm really into photography. | 我很喜欢摄影。
+I'm a big fan of basketball. | 我是个篮球迷。
+Do you play any sports? | 你做什么运动吗？
+I like to run in the morning. | 我喜欢早上跑步。
+I'm learning to play the guitar. | 我在学弹吉他。
+I'm not very good at it. | 我不太擅长。
+It's a lot of fun. | 很好玩。
+Do you want to play a game? | 你想玩个游戏吗？
+Whose turn is it? | 轮到谁了？
+It's my turn. | 轮到我了。
+Who won the game? | 比赛谁赢了？
+We lost by two points. | 我们输了两分。
+What are you listening to? | 你在听什么？
+I love this song. | 我喜欢这首歌。
+Can you sing? | 你会唱歌吗？
+Do you like to dance? | 你喜欢跳舞吗？
+Let's watch a movie tonight. | 今晚我们看电影吧。
+What's it about? | 是讲什么的？
+How was the movie? | 电影怎么样？
+It was kind of boring. | 有点无聊。
+The ending was so sad. | 结局太悲伤了。
+I cried the whole time. | 我从头哭到尾。
+I like to cook on weekends. | 我周末喜欢做饭。
+Do you like to travel? | 你喜欢旅行吗？
+I want to see the world. | 我想去看看世界。
+Where do you want to go next? | 你下一个想去哪儿？
+Have you ever been to Japan? | 你去过日本吗？
+I love trying new food. | 我喜欢尝试新的食物。
+Let's go to the beach. | 我们去海滩吧。
+Let's go for a drive. | 我们开车去兜兜风吧。
+Do you want to go shopping? | 你想去逛街吗？
+I have two tickets for the concert. | 我有两张演唱会的票。
+Who else is coming? | 还有谁来？
+The party was a lot of fun. | 聚会很好玩。
+I'd rather stay home. | 我宁愿待在家里。
+I don't have time for hobbies. | 我没时间搞爱好。
+What are you doing this weekend? | 你这周末做什么？
+
+## 安慰与鼓励
+Everything's going to be okay. | 一切都会好起来的。
+I'm here for you. | 有我在。
+You're not alone. | 你不是一个人。
+It's not your fault. | 这不是你的错。
+Don't be so hard on yourself. | 别对自己太苛刻。
+These things happen. | 这种事难免的。
+It happens to everyone. | 谁都会遇到这种事。
+It could be worse. | 还不算最糟。
+Cheer up! | 振作起来！
+Look on the bright side. | 往好的方面想。
+You'll do better next time. | 下次你会做得更好。
+You can do it! | 你能行的！
+I believe in you. | 我相信你。
+Go for it! | 去试试吧！
+Just do your best. | 尽力就好。
+Good luck! | 祝你好运！
+I'll keep my fingers crossed. | 我会为你祈祷好运。
+You did a great job. | 你做得很棒。
+I'm so proud of you. | 我真为你骄傲。
+You deserve it. | 这是你应得的。
+Congratulations! | 恭喜！
+I knew you could do it. | 我就知道你能做到。
+Keep going! | 继续加油！
+You're almost there. | 你就快成功了。
+Don't let it bother you. | 别为这事烦心。
+Calm down. | 冷静一下。
+There's no rush. | 不着急。
+Take all the time you need. | 你慢慢来，不着急。
+Do you want to talk about it? | 你想聊聊这件事吗？
+I'm all ears. | 我洗耳恭听。
+You can talk to me anytime. | 你随时可以找我聊。
+Is there anything I can do? | 我能做些什么吗？
+I'm sorry to hear that. | 听到这个消息我很难过。
+That must be hard. | 那一定很不容易。
+Time will tell. | 时间会证明一切。
+Let it go. | 放下吧。
+Tomorrow is another day. | 明天又是新的一天。
+Better late than never. | 迟做总比不做好。
+You made the right choice. | 你做了正确的选择。
+Thanks for being there for me. | 谢谢你一直陪着我。
+
+## 建议与提醒
+You should take a break. | 你应该休息一下。
+You should see a doctor. | 你应该去看医生。
+Why don't you ask him? | 你为什么不问问他呢？
+Why don't we try something else? | 我们何不试试别的？
+How about tomorrow? | 明天怎么样？
+What if it doesn't work? | 万一不行怎么办？
+Maybe you should call her. | 也许你该给她打个电话。
+If I were you, I'd say no. | 如果我是你，我会拒绝。
+You'd better hurry. | 你最好快点。
+You'd better not be late. | 你最好别迟到。
+Be careful! | 小心！
+Watch out! | 当心！
+Watch your step. | 小心脚下。
+Don't touch that. | 别碰那个。
+Don't forget to call me. | 别忘了给我打电话。
+Remember to lock the door. | 记得锁门。
+Make sure you bring your passport. | 一定要带上护照。
+Don't be late. | 别迟到。
+Think about it. | 好好想想。
+Think twice before you do it. | 做之前三思。
+It's better to be safe than sorry. | 小心总比后悔好。
+You don't have to do that. | 你不必那样做。
+You don't need to worry. | 你不用担心。
+There's no need to rush. | 没必要赶。
+Let's wait and see. | 我们等等看吧。
+Let's give it a try. | 我们试试吧。
+Let's not talk about it. | 我们别谈这个了。
+Let's do it together. | 我们一起做吧。
+One step at a time. | 一步一步来。
+First things first. | 先做要紧的事。
+Do it now or never. | 机不可失，现在就做。
+Follow me. | 跟我来。
+Come here for a second. | 过来一下。
+Stay here. | 待在这里。
+Look at this! | 看这个！
+Listen to me. | 听我说。
+Trust me on this. | 这件事相信我。
+Keep it simple. | 保持简单。
+Keep an eye on my bag. | 帮我看一下包。
+Get some sleep. | 去睡会儿吧。
+
+## 抱怨与拒绝
+This is ridiculous. | 这太荒唐了。
+That's not fair. | 这不公平。
+I've had enough. | 我受够了。
+You're driving me crazy. | 你快把我逼疯了。
+Leave me alone. | 别烦我。
+Stop it! | 住手！
+Cut it out! | 别闹了！
+Knock it off! | 够了，别闹了！
+What's your problem? | 你什么毛病？
+It's none of your business. | 不关你的事。
+Mind your own business. | 管好你自己的事。
+Why are you so mad? | 你为什么这么生气？
+Are you mad at me? | 你在生我的气吗？
+Don't talk to me like that. | 别那样跟我说话。
+How could you do that? | 你怎么能那样做？
+You should have told me. | 你本该告诉我的。
+You never listen to me. | 你从来不听我说。
+I didn't do anything wrong. | 我没做错什么。
+It wasn't me. | 不是我干的。
+That's not what I meant. | 我不是那个意思。
+You're making a big mistake. | 你在犯一个大错误。
+It's too loud in here. | 这里太吵了。
+Could you keep it down? | 你能小声点吗？
+I'd like to speak to the manager. | 我想和经理谈谈。
+This is taking forever. | 这也太慢了。
+What took you so long? | 你怎么这么久？
+I'm not interested. | 我不感兴趣。
+No, thank you. | 不用了，谢谢。
+Thanks, but no thanks. | 谢谢，不过不用了。
+I'm afraid I can't. | 恐怕不行。
+I wish I could. | 我也希望我能。
+I'd love to, but I can't. | 我很想去，但去不了。
+I'm not in the mood. | 我没心情。
+Not right now. | 现在不行。
+Over my dead body. | 除非我死了，绝对不行。
+I don't have time for this. | 我没时间搞这个。
+I don't want to talk about it. | 我不想谈这个。
+I can't do this anymore. | 我撑不下去了。
+Let me finish. | 让我说完。
+Please don't tell anyone. | 请不要告诉任何人。
+
+## 时间与安排
+What day is it today? | 今天星期几？
+What's the date today? | 今天几号？
+When is your birthday? | 你的生日是什么时候？
+Do you have the time? | 请问现在几点？
+It's almost noon. | 快到中午了。
+It's a quarter past three. | 三点一刻。
+It's half past six. | 六点半。
+It's getting late. | 时间不早了。
+I'm running late. | 我要迟到了。
+I'll be right back. | 我马上回来。
+I'll be there soon. | 我很快就到。
+I'll be ready in a minute. | 我马上就好。
+Are you ready? | 你准备好了吗？
+Let's go! | 我们走吧！
+Can you wait for me? | 你能等等我吗？
+What time do you get up? | 你几点起床？
+I usually get up at seven. | 我通常七点起床。
+I go to bed around eleven. | 我十一点左右睡觉。
+What time does it start? | 几点开始？
+It starts in ten minutes. | 十分钟后开始。
+When will it be over? | 什么时候结束？
+How much time do we have? | 我们有多少时间？
+We have plenty of time. | 我们时间很充裕。
+I don't have much time. | 我时间不多。
+Does Tuesday work for you? | 星期二你方便吗？
+That works for me. | 我没问题，可以。
+I'm free after five. | 我五点以后有空。
+I'm busy all day tomorrow. | 我明天一整天都忙。
+See you on Monday. | 星期一见。
+See you there. | 到时见。
+Can we do it some other time? | 我们能改个时间吗？
+Let's meet at the station. | 我们在车站见吧。
+I'll meet you outside. | 我在外面等你。
+I'll wait for you here. | 我在这里等你。
+Sorry to keep you waiting. | 抱歉让你久等了。
+Time flies. | 时间过得真快。
+It's only a matter of time. | 只是时间问题。
+Sooner or later, he'll find out. | 他迟早会发现的。
+From now on, I'll be on time. | 从现在起，我会准时。
+I do it once a week. | 我每周做一次。
+
+## 金钱与生活琐事
+How much does it cost? | 这个多少钱？
+It cost me fifty dollars. | 花了我五十美元。
+Can you lend me some money? | 你能借我点钱吗？
+I'll pay you back tomorrow. | 我明天还你。
+I'm broke. | 我没钱了。
+I can't afford it. | 我买不起。
+I'm saving up for a car. | 我在攒钱买车。
+Money isn't everything. | 钱不是万能的。
+It's a waste of money. | 这是浪费钱。
+It's free. | 免费的。
+I need to go to the bank. | 我得去趟银行。
+I'd like to open an account. | 我想开个账户。
+Where's the nearest ATM? | 最近的取款机在哪里？
+Do you have change for a twenty? | 你能换开二十块吗？
+I paid the bill already. | 我已经付过账单了。
+I need a haircut. | 我该剪头发了。
+Just a trim, please. | 稍微修一下就好。
+I need to get gas. | 我得加油。
+I have a flat tire. | 我的车胎瘪了。
+My car won't start. | 我的车发动不了。
+Where did you park the car? | 你把车停在哪里了？
+Can I park here? | 我可以在这里停车吗？
+I got a parking ticket. | 我收到了一张停车罚单。
+Do you have a driver's license? | 你有驾照吗？
+I'll drive. | 我来开车。
+Fasten your seat belt. | 系好安全带。
+Slow down! | 慢一点！
+I have to run some errands. | 我得去办点杂事。
+I need to mail this letter. | 我需要寄这封信。
+Can I use your bathroom? | 我能用一下你的洗手间吗？
+Do you have a dog? | 你养狗吗？
+I need to walk the dog. | 我得去遛狗。
+My cat is sleeping. | 我的猫在睡觉。
+Can you hold this for me? | 你能帮我拿一下这个吗？
+Can you pass me the salt? | 能把盐递给我吗？
+Whose bag is this? | 这是谁的包？
+Is this yours? | 这是你的吗？
+That one's mine. | 那个是我的。
+Did you lose something? | 你丢东西了吗？
+Life is full of surprises. | 生活充满惊喜。
